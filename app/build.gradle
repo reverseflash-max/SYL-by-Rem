@@ -1,0 +1,40 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "app.syl.rem"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.syl.rem"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ["/META-INF/{AL2.0,LGPL2.1}"]
+        }
+    }
+}
+
+dependencies {
+    // On-device text reading for the optional page helper. The model is
+    // bundled in the APK, so it works offline and sends nothing anywhere.
+    implementation "com.google.android.gms:play-services-mlkit-text-recognition:19.0.1"
+}
