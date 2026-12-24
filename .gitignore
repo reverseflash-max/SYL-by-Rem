@@ -1,0 +1,14 @@
+*.iml
+.gradle/
+local.properties
+/build/
+/app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+keystore.properties
+*.jks
+*.keystore
+app/src/main/assets/www/fonts/
